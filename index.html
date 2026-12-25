@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanvee Powar, aerospace engineering portfolio</title>
+<meta name="description" content="Tanvee Powar, aerospace engineering student at Purdue. CAD, prototyping and robotics projects, with 3D models you can take apart.">
+<meta property="og:title" content="Tanvee Powar, aerospace engineering portfolio">
+<meta property="og:description" content="CAD, prototyping and robotics projects, with 3D models you can take apart.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2a47'/%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='%2386b4d0'/%3E%3Crect x='13' y='8' width='6' height='16' fill='%232f58ad'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">Tanvee Powar</a>
+    <div class="links">
+      <a href="#rover">Rover</a><a href="#uav">UAV</a><a href="#cush">Cush-on-the-Go</a><a href="#foundry">Foundry</a><a href="#more">More CAD</a><a href="#contact">Contact</a>
+    </div>
+    <div class="seg" id="mode" role="group" aria-label="How much to show"><button aria-pressed="true">Full</button><button aria-pressed="false">60-second</button></div>
+  </div>
+  <i id="bar"></i>
+</nav>
+
+<header id="top">
+  <div id="stage">
+    <div class="intro">
+      <h1>Tanvee Rohan Powar</h1>
+      <p class="lead">Aerospace engineering student at Purdue University, working in CAD, prototyping and robotics.</p>
+      <p>Honors First-Year Engineering. Seeking summer 2027 aerospace internships.</p>
+      <div class="go"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+    </div>
+    <div class="model" id="uav3">
+      <img class="still" src="img/uav.jpg" alt="CAD render of the UAV chassis: square blue body, gray lid and blue battery tray">
+      <canvas tabindex="0" role="img" aria-label="3D model of the UAV chassis. Drag or use the arrow keys to rotate it."></canvas>
+    </div>
+    <div class="parts">
+      <div class="seg" id="parts" role="group" aria-label="Parts of the chassis"><button data-p="tray" aria-pressed="false">Battery tray</button><button data-p="lid" aria-pressed="false">Lid</button><button data-p="body" aria-pressed="false">Body</button></div>
+      <label id="apartL" hidden>Take apart <input id="apart" type="range" min="0" max="100" value="0"></label>
+      <p id="pnote" aria-live="polite">My UAV chassis. Scroll to take it apart, drag to rotate, or pick a part.</p>
+    </div>
+  </div>
+</header>
+
+<main id="full">
+<section id="work">
+  <div class="wrap">
+    <h2>Projects by skill</h2>
+    <p class="lead">Pick a skill to see where I’ve used it.</p>
+    <div class="chips" id="skills" role="group" aria-label="Filter projects by skill"></div>
+    <div id="tiles" aria-live="polite"></div>
+    <dl class="rows">
+      <div><dt>Interests</dt><dd>Propulsion; guidance, navigation and control; robotics and systems integration</dd></div>
+      <div><dt>CAD</dt><dd>Onshape, Autodesk Revit, CATIA</dd></div>
+      <div><dt>Programming</dt><dd>Python, Java, C</dd></div>
+      <div><dt>Also working on</dt><dd>Electronics team, Purdue PURPL Turbofan project: soldering, PCBs and sensors</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="rover" class="pale">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>MACRO rover</h2>
+        <p class="lead">An autonomous Mars cargo rover prototype on a Raspberry Pi and LEGO platform. It follows a line, clears obstacles, climbs a slope and delivers cargo.</p>
+        <dl class="facts"><div><dt>My role</dt><dd>Mechanical lead</dd></div><div><dt>Team</dt><dd>4 engineers</dd></div><div><dt>Testing</dt><dd>~95 logged runs</dd></div><div><dt>Course</dt><dd>ENGR 16100 Honors, fall 2026</dd></div></dl>
+      </div>
+      <figure><button class="z"><img src="img/rover.jpg" alt="The MACRO rover with its cargo arm and ramp on a lab table"></button></figure>
+    </div>
+
+    <div class="block">
+      <h3>Stop the chassis from buckling</h3>
+      <p class="measure">The lower frame buckled under load, and in one early test the bottom of the robot came apart. Three changes fixed it. Load the frame, then add them.</p>
+      <div class="two top buckle">
+        <figure class="sheet">
+          <svg id="frame" viewBox="0 0 520 390" role="img" aria-label="Front view of the motor frame. Its sides bow inward as load increases."></svg>
+          <figcaption>Illustration of the idea, not test data</figcaption>
+        </figure>
+        <div>
+          <label class="range">Load <input id="load" type="range" min="0" max="100" value="70"></label>
+          <div class="checks" id="fixes">
+            <label><input type="checkbox" value="bars"> Horizontal bars</label>
+            <label><input type="checkbox" value="brace"> L-shaped bracing</label>
+            <label><input type="checkbox" value="axle"> Shorter front axle</label>
+          </div>
+          <p id="fstate" aria-live="polite"></p>
+          <div class="pair" style="margin-top:22px">
+            <figure><button class="z"><img src="img/frame.jpg" alt="Motor frame with added horizontal bars" loading="lazy"></button><figcaption>Horizontal bars on the motor frame</figcaption></figure>
+            <figure><button class="z"><img src="img/brace.jpg" alt="L-shaped bracing members on top of the frame" loading="lazy"></button><figcaption>L-shaped bracing on top</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="two top wide-l">
+        <div>
+          <h3>Design decisions</h3>
+          <details open><summary>Drivetrain</summary><p>A weighted matrix over six criteria picked two motors driving two wheels. A tread design we couldn’t test was ruled out.</p></details>
+          <details><summary>Line sensor</summary><p>On a slope, the ground pushes the rotating arm up, so the sensor stays close to the surface.</p></details>
+          <details><summary>Weight</summary><p>Moved the battery forward after the front wheels lifted off the ground.</p></details>
+          <details><summary>Cargo</summary><p>Attached a cargo “dragger” to the rear of the chassis.</p></details>
+        </div>
+        <figure class="narrow"><button class="z"><img src="img/sensor.jpg" alt="Adjustable line-sensor arm between the rover’s front wheels" loading="lazy"></button><figcaption>Adjustable line-sensor arm</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Every task complete by the second proof</h3>
+      <div class="seg" id="proof" role="group" aria-label="Choose a test date"><button aria-pressed="false">Run November 1</button><button aria-pressed="false">Run November 21</button></div>
+      <figure class="sheet"><svg id="track" viewBox="0 0 1000 230" role="img" aria-label="Test course with a broken line, turns, a slope, a cargo stop and sharp curves"></svg>
+      <figcaption>Simplified course, not to scale</figcaption></figure>
+      <ol id="stages"></ol>
+      <div class="two top">
+        <p id="ptext" class="lead" aria-live="polite"></p>
+        <figure><button class="z"><img src="img/slope.jpg" alt="Two views of the rover approaching the slope on a test track" loading="lazy"></button><figcaption>Slope task, first proof of competency</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="uav">
+  <div class="wrap">
+    <div class="two top">
+      <div>
+        <h2>UAV chassis</h2>
+        <p class="lead">I own the chassis CAD for the Momentum club’s drone: a 3D-printed body that houses the flight electronics and battery.</p>
+        <dl class="facts"><div><dt>My role</dt><dd>Chassis CAD</dd></div><div><dt>Tool</dt><dd>Onshape</dd></div><div><dt>Status</dt><dd>Version 2 printing</dd></div></dl>
+        <ul class="plain"><li>Three printed parts: body, lid and battery tray</li><li>Version 2 scaled down from the original</li><li>Proposed a deployable-wheel feature for humanitarian aid delivery</li></ul>
+      </div>
+      <div>
+        <figure><div class="spots" id="spots"><button class="z"><img src="img/uav-open.jpg" alt="Open chassis body in Onshape with one arm attached" loading="lazy"></button></div><figcaption>My chassis body, shown with a teammate’s arm design for fit</figcaption></figure>
+        <div id="spotlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cush" class="navy">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Cush-on-the-Go</h2>
+        <p class="lead">A dual-shell headrest attachment that lets drivers wear a claw clip without pushing their head out of posture.</p>
+        <dl class="facts"><div><dt>My role</dt><dd>CAD and design lead</dd></div><div><dt>Team</dt><dd>InnovateHers</dd></div><div><dt>Presented to</dt><dd>~10 industry engineers</dd></div><div><dt>Project</dt><dd>PLTW senior capstone, 2025–26</dd></div></dl>
+        <p style="margin-top:22px">I owned most of the project, from problem selection to final prototype.</p>
+      </div>
+      <figure><button class="z"><img src="img/cog.jpg" alt="Finished black headrest attachment with a mesh inner shell"></button><figcaption>Final prototype: faux leather outer shell, spacer mesh inner shell</figcaption></figure>
+    </div>
+
+    <div class="block">
+      <h3>Two shells, one fit</h3>
+      <div class="cogview">
+        <div class="model" id="cog3">
+          <canvas tabindex="0" role="img" aria-label="3D model of the headrest attachment. Drag or use the arrow keys to rotate it."></canvas>
+          <div class="tools"><button class="btn" id="pull" aria-pressed="false">Pull apart</button><button class="btn" id="dims" aria-pressed="true">Dimensions</button></div>
+        </div>
+        <div class="draws">
+          <figure><button class="z"><img src="img/outer.png" alt="Dimensioned Onshape drawing of the outer shell" loading="lazy"></button><figcaption>Outer shell, 12 × 10 × 2.75 in, with four strap slots</figcaption></figure>
+          <figure><button class="z"><img src="img/inner.png" alt="Dimensioned Onshape drawing of the inner shell" loading="lazy"></button><figcaption>Inner shell, 6.5 × 6.5 in; a 2 in wide, 1.75 in deep channel seats the clip</figcaption></figure>
+        </div>
+      </div>
+      <p class="cap">Web model built from my Onshape drawings, slightly simplified. Drag to rotate.</p>
+    </div>
+
+    <div class="block two top" id="survey">
+      <div>
+        <h3>We asked 164 people</h3>
+        <p class="lead">What share do you think felt discomfort wearing a claw clip against a car headrest while driving?</p>
+        <div id="guess"><label class="range"><output id="gv">50%</output> <input id="g" type="range" min="0" max="100" value="50" aria-label="Your guess, percent"></label><button class="btn solid" id="reveal">Show the result</button></div>
+        <div id="answer" aria-live="polite" hidden><p class="big">70.7%</p><p>of 164 survey respondents reported discomfort wearing a claw clip against a car headrest while driving. <span id="gt"></span></p></div>
+      </div>
+      <figure><div id="dots" role="img" aria-label="164 dots, one per respondent"></div><figcaption>One dot per respondent. Filled dots reported discomfort.</figcaption></figure>
+    </div>
+
+    <div class="block two top">
+      <div>
+        <h3>Finding a problem worth solving</h3>
+        <p>We narrowed 30 candidate problems with a decision matrix, then validated this one with our own survey, run through QR flyers and in person. The only workarounds were taking the clip out or tolerating the discomfort. We estimated a $500M market growing about 8% a year.</p>
+        <div class="pair" style="margin-top:28px"><figure><button class="z"><img src="img/foam.jpg" alt="Layering memory foam sheets by hand" loading="lazy"></button><figcaption>Layering the foam</figcaption></figure><figure><button class="z"><img src="img/glue.jpg" alt="Foam frame and a can of 3M Super 77 spray adhesive on a workbench" loading="lazy"></button><figcaption>Bonding with 3M Super 77</figcaption></figure></div>
+      </div>
+      <div>
+        <h3>What changed between prototypes</h3>
+        <dl class="rows"><div><dt>Head posture</dt><dd>Prototype 1 pushed the head forward, so we cut the depth to 2.75 in.</dd></div><div><dt>Foam bond</dt><dd>Hand-pressed EVA and memory foam separated at the edges. Clamping overnight gave a bond that held through prototype wear.</dd></div><div><dt>Fill</dt><dd>Chose fiber fill over gel beads to stay on budget. Gel beads are the next change, for better pressure distribution.</dd></div><div><dt>Material cost</dt><dd><b class="cost">$14.52</b> per unit</dd></div></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="foundry">
+  <div class="wrap">
+    <h2>Foundry Books &amp; Brews</h2>
+    <p class="lead">A proposal to repurpose the riverfront Foundry site in Rocky Hill, CT, modeled as a full building and site in Autodesk Revit.</p>
+    <dl class="facts"><div><dt>My role</dt><dd>CAD lead, building and site model</dd></div><div><dt>Project</dt><dd>PLTW, 2024</dd></div><div><dt>Community survey</dt><dd>32 responses</dd></div><div><dt>Scope</dt><dd>Schematic design to costed proposal</dd></div></dl>
+    <div class="chips" id="tabs" role="group" aria-label="Choose a drawing"></div>
+    <div class="vinfo">
+      <svg id="compass" viewBox="-100 -100 200 200" role="group" aria-label="Compass: choose which side of the building to look at"></svg>
+      <div aria-live="polite" id="vtext"></div>
+    </div>
+    <div class="viewer"><button class="z" id="vz"><img src="img/foundry.png" alt="3D Revit model of the building, parking and amphitheater along the river"></button></div>
+  </div>
+</section>
+
+<section id="more" class="pale">
+  <div class="wrap">
+    <h2>More CAD work</h2>
+    <div class="three">
+      <div><button class="z"><img src="img/earbud.png" alt="Exploded assembly drawing of a two-part earbud case" loading="lazy"></button><h3>Earbud case</h3><p>Exploded assembly drawing with parts list. PLTW, 2022.</p></div>
+      <div><button class="z"><img src="img/house.png" alt="Floor plan of an accessible house" loading="lazy"></button><h3>Habitat for Humanity house</h3><p>Affordable, accessible floor plan in Revit.</p></div>
+      <div><button class="z"><img src="img/shed.png" alt="Utility shed sheet with plan, elevations and wall section" loading="lazy"></button><h3>Utility shed</h3><p>Plan, elevations and a layered wall section in Revit.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="quick" hidden>
+  <div class="wrap">
+    <h1>Tanvee Rohan Powar</h1>
+    <p class="lead">Aerospace engineering student at Purdue University, seeking summer 2027 aerospace internships.</p>
+    <div id="qlist"></div>
+    <dl class="rows"><div><dt>CAD</dt><dd>Onshape, Autodesk Revit, CATIA</dd></div><div><dt>Programming</dt><dd>Python, Java, C</dd></div><div><dt>Also working on</dt><dd>Electronics team, Purdue PURPL Turbofan project</dd></div></dl>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s connect</h2>
+    <p class="lead">Open to summer 2027 internships, and willing to relocate to Atlanta, Boston, Chicago or North Carolina.</p>
+    <dl>
+      <div><dt>Purdue email</dt><dd><a href="mailto:tpowar@purdue.edu">tpowar@purdue.edu</a> <button class="copy" data-c="tpowar@purdue.edu" aria-label="Copy Purdue email">Copy</button></dd></div>
+      <div><dt>Personal email</dt><dd><a href="mailto:tanvee.powar@gmail.com">tanvee.powar@gmail.com</a> <button class="copy" data-c="tanvee.powar@gmail.com" aria-label="Copy personal email">Copy</button></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tanveepowar/">linkedin.com/in/tanveepowar</a></dd></div>
+    </dl>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="Enlarged image">
+  <div class="top"><p id="btitle"></p><button id="prev">Previous</button><button id="next">Next</button><button id="fit">Zoom in</button><button id="shut">Close</button></div>
+  <div id="pan"><img alt="" draggable="false"></div>
+</dialog>
+<script src="js/three.min.js"></script>
+<script src="js/models.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
