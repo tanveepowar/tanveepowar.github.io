@@ -7,6 +7,7 @@
 <meta name="description" content="Tanvee Powar, aerospace engineering student at Purdue. CAD, prototyping and robotics projects, with 3D models you can take apart.">
 <meta property="og:title" content="Tanvee Powar, aerospace engineering portfolio">
 <meta property="og:description" content="CAD, prototyping and robotics projects, with 3D models you can take apart.">
+<meta name="theme-color" content="#081327">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2a47'/%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='%2386b4d0'/%3E%3Crect x='13' y='8' width='6' height='16' fill='%232f58ad'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +15,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<svg id="orbit" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 <a class="skip" href="#work">Skip to projects</a>
 <nav aria-label="Main">
   <div class="wrap">
@@ -32,7 +34,7 @@
       <h1>Tanvee Rohan Powar</h1>
       <p class="lead">Aerospace engineering student at Purdue University, working in CAD, prototyping and robotics.</p>
       <p>Honors First-Year Engineering. Seeking summer 2027 aerospace internships.</p>
-      <div class="go"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+      <div class="go"><a class="btn solid" href="#work">Projects</a><a class="btn" href="Tanvee-Powar-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="#contact">Contact</a><button class="btn" id="fast">60-second view</button></div>
     </div>
     <div class="model" id="uav3">
       <img class="still" src="img/uav.jpg" alt="CAD render of the UAV chassis: square blue body, gray lid and blue battery tray">
@@ -62,7 +64,7 @@
   </div>
 </section>
 
-<section id="rover" class="pale">
+<section id="rover">
   <div class="wrap">
     <div class="two">
       <div>
@@ -70,7 +72,7 @@
         <p class="lead">An autonomous Mars cargo rover prototype on a Raspberry Pi and LEGO platform. It follows a line, clears obstacles, climbs a slope and delivers cargo.</p>
         <dl class="facts"><div><dt>My role</dt><dd>Mechanical lead</dd></div><div><dt>Team</dt><dd>4 engineers</dd></div><div><dt>Testing</dt><dd>~95 logged runs</dd></div><div><dt>Course</dt><dd>ENGR 16100 Honors, fall 2026</dd></div></dl>
       </div>
-      <figure><button class="z"><img src="img/rover.jpg" alt="The MACRO rover with its cargo arm and ramp on a lab table"></button></figure>
+      <figure><button class="z"><img src="img/rover.jpg" width="506" height="388" alt="The MACRO rover with its cargo arm and ramp on a lab table"></button></figure>
     </div>
 
     <div class="block">
@@ -90,8 +92,8 @@
           </div>
           <p id="fstate" aria-live="polite"></p>
           <div class="pair" style="margin-top:22px">
-            <figure><button class="z"><img src="img/frame.jpg" alt="Motor frame with added horizontal bars" loading="lazy"></button><figcaption>Horizontal bars on the motor frame</figcaption></figure>
-            <figure><button class="z"><img src="img/brace.jpg" alt="L-shaped bracing members on top of the frame" loading="lazy"></button><figcaption>L-shaped bracing on top</figcaption></figure>
+            <figure><button class="z"><img src="img/frame.jpg" width="361" height="484" alt="Motor frame with added horizontal bars" loading="lazy"></button><figcaption>Horizontal bars on the motor frame</figcaption></figure>
+            <figure><button class="z"><img src="img/brace.jpg" width="361" height="484" alt="L-shaped bracing members on top of the frame" loading="lazy"></button><figcaption>L-shaped bracing on top</figcaption></figure>
           </div>
         </div>
       </div>
@@ -106,7 +108,7 @@
           <details><summary>Weight</summary><p>Moved the battery forward after the front wheels lifted off the ground.</p></details>
           <details><summary>Cargo</summary><p>Attached a cargo “dragger” to the rear of the chassis.</p></details>
         </div>
-        <figure class="narrow"><button class="z"><img src="img/sensor.jpg" alt="Adjustable line-sensor arm between the rover’s front wheels" loading="lazy"></button><figcaption>Adjustable line-sensor arm</figcaption></figure>
+        <figure class="narrow"><button class="z"><img src="img/sensor.jpg" width="361" height="485" alt="Adjustable line-sensor arm between the rover’s front wheels" loading="lazy"></button><figcaption>Adjustable line-sensor arm</figcaption></figure>
       </div>
     </div>
 
@@ -118,7 +120,7 @@
       <ol id="stages"></ol>
       <div class="two top">
         <p id="ptext" class="lead" aria-live="polite"></p>
-        <figure><button class="z"><img src="img/slope.jpg" alt="Two views of the rover approaching the slope on a test track" loading="lazy"></button><figcaption>Slope task, first proof of competency</figcaption></figure>
+        <figure><button class="z"><img src="img/slope.jpg" width="706" height="434" alt="Two views of the rover approaching the slope on a test track" loading="lazy"></button><figcaption>Slope task, first proof of competency</figcaption></figure>
       </div>
     </div>
   </div>
@@ -134,14 +136,15 @@
         <ul class="plain"><li>Three printed parts: body, lid and battery tray</li><li>Version 2 scaled down from the original</li><li>Proposed a deployable-wheel feature for humanitarian aid delivery</li></ul>
       </div>
       <div>
-        <figure><div class="spots" id="spots"><button class="z"><img src="img/uav-open.jpg" alt="Updated chassis body without its lid, showing the electronics compartments, standoffs, vent slots and arm mounts" loading="lazy"></button></div><figcaption>Updated chassis body with the lid off, rendered from its Onshape dimensions</figcaption></figure>
+        <figure><div class="spots" id="spots"><button class="z"><img src="img/uav-open.jpg" width="1108" height="815" alt="Updated chassis body without its lid, showing the electronics compartments, standoffs, vent slots and arm mounts" loading="lazy"></button></div><figcaption>Updated chassis body with the lid off, rendered from its Onshape dimensions</figcaption></figure>
         <div id="spotlist"></div>
       </div>
     </div>
+
   </div>
 </section>
 
-<section id="cush" class="navy">
+<section id="cush">
   <div class="wrap">
     <div class="two">
       <div>
@@ -150,7 +153,7 @@
         <dl class="facts"><div><dt>My role</dt><dd>CAD and design lead</dd></div><div><dt>Team</dt><dd>InnovateHers</dd></div><div><dt>Presented to</dt><dd>~10 industry engineers</dd></div><div><dt>Project</dt><dd>PLTW senior capstone, 2025–26</dd></div></dl>
         <p style="margin-top:22px">I owned most of the project, from problem selection to final prototype.</p>
       </div>
-      <figure><button class="z"><img src="img/cog.jpg" alt="Finished black headrest attachment with a mesh inner shell"></button><figcaption>Final prototype: faux leather outer shell, spacer mesh inner shell</figcaption></figure>
+      <figure><button class="z"><img src="img/cog.jpg" width="790" height="570" alt="Finished black headrest attachment with a mesh inner shell"></button><figcaption>Final prototype: faux leather outer shell, spacer mesh inner shell</figcaption></figure>
     </div>
 
     <div class="block">
@@ -161,8 +164,8 @@
           <div class="tools"><button class="btn" id="pull" aria-pressed="false">Pull apart</button><button class="btn" id="dims" aria-pressed="true">Dimensions</button></div>
         </div>
         <div class="draws">
-          <figure><button class="z"><img src="img/outer.png" alt="Dimensioned Onshape drawing of the outer shell" loading="lazy"></button><figcaption>Outer shell, 12 × 10 × 2.75 in, with four strap slots</figcaption></figure>
-          <figure><button class="z"><img src="img/inner.png" alt="Dimensioned Onshape drawing of the inner shell" loading="lazy"></button><figcaption>Inner shell, 6.5 × 6.5 in; a 2 in wide, 1.75 in deep channel seats the clip</figcaption></figure>
+          <figure><button class="z"><img src="img/outer.png" width="1500" height="1119" alt="Dimensioned Onshape drawing of the outer shell" loading="lazy"></button><figcaption>Outer shell, 12 × 10 × 2.75 in, with four strap slots</figcaption></figure>
+          <figure><button class="z"><img src="img/inner.png" width="1500" height="1116" alt="Dimensioned Onshape drawing of the inner shell" loading="lazy"></button><figcaption>Inner shell, 6.5 × 6.5 in; a 2 in wide, 1.75 in deep channel seats the clip</figcaption></figure>
         </div>
       </div>
       <p class="cap">Web model built from my Onshape drawings, slightly simplified. Drag to rotate.</p>
@@ -182,7 +185,7 @@
       <div>
         <h3>Finding a problem worth solving</h3>
         <p>We narrowed 30 candidate problems with a decision matrix, then validated this one with our own survey, run through QR flyers and in person. The only workarounds were taking the clip out or tolerating the discomfort. We estimated a $500M market growing about 8% a year.</p>
-        <div class="pair" style="margin-top:28px"><figure><button class="z"><img src="img/foam.jpg" alt="Layering memory foam sheets by hand" loading="lazy"></button><figcaption>Layering the foam</figcaption></figure><figure><button class="z"><img src="img/glue.jpg" alt="Foam frame and a can of 3M Super 77 spray adhesive on a workbench" loading="lazy"></button><figcaption>Bonding with 3M Super 77</figcaption></figure></div>
+        <div class="pair" style="margin-top:28px"><figure><button class="z"><img src="img/foam.jpg" width="900" height="1200" alt="Layering memory foam sheets by hand" loading="lazy"></button><figcaption>Layering the foam</figcaption></figure><figure><button class="z"><img src="img/glue.jpg" width="900" height="1200" alt="Foam frame and a can of 3M Super 77 spray adhesive on a workbench" loading="lazy"></button><figcaption>Bonding with 3M Super 77</figcaption></figure></div>
       </div>
       <div>
         <h3>What changed between prototypes</h3>
@@ -202,17 +205,17 @@
       <svg id="compass" viewBox="-100 -100 200 200" role="group" aria-label="Compass: choose which side of the building to look at"></svg>
       <div aria-live="polite" id="vtext"></div>
     </div>
-    <div class="viewer"><button class="z" id="vz"><img src="img/foundry.png" alt="3D Revit model of the building, parking and amphitheater along the river"></button></div>
+    <div class="viewer"><button class="z" id="vz"><img src="img/foundry.png" width="1040" height="345" alt="3D Revit model of the building, parking and amphitheater along the river"></button></div>
   </div>
 </section>
 
-<section id="more" class="pale">
+<section id="more">
   <div class="wrap">
     <h2>More CAD work</h2>
     <div class="three">
-      <div><button class="z"><img src="img/earbud.png" alt="Exploded assembly drawing of a two-part earbud case" loading="lazy"></button><h3>Earbud case</h3><p>Exploded assembly drawing with parts list. PLTW, 2022.</p></div>
-      <div><button class="z"><img src="img/house.png" alt="Floor plan of an accessible house" loading="lazy"></button><h3>Habitat for Humanity house</h3><p>Affordable, accessible floor plan in Revit.</p></div>
-      <div><button class="z"><img src="img/shed.png" alt="Utility shed sheet with plan, elevations and wall section" loading="lazy"></button><h3>Utility shed</h3><p>Plan, elevations and a layered wall section in Revit.</p></div>
+      <div><button class="z"><img src="img/earbud.png" width="564" height="722" alt="Exploded assembly drawing of a two-part earbud case" loading="lazy"></button><h3>Earbud case</h3><p>Exploded assembly drawing with parts list. PLTW, 2022.</p></div>
+      <div><button class="z"><img src="img/house.png" width="633" height="492" alt="Floor plan of an accessible house" loading="lazy"></button><h3>Habitat for Humanity house</h3><p>Affordable, accessible floor plan in Revit.</p></div>
+      <div><button class="z"><img src="img/shed.png" width="970" height="633" alt="Utility shed sheet with plan, elevations and wall section" loading="lazy"></button><h3>Utility shed</h3><p>Plan, elevations and a layered wall section in Revit.</p></div>
     </div>
   </div>
 </section>
@@ -222,6 +225,7 @@
   <div class="wrap">
     <h1>Tanvee Rohan Powar</h1>
     <p class="lead">Aerospace engineering student at Purdue University, seeking summer 2027 aerospace internships.</p>
+    <div class="go"><a class="btn" href="Tanvee-Powar-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="#contact">Contact me</a></div>
     <div id="qlist"></div>
     <dl class="rows"><div><dt>CAD</dt><dd>Onshape, Autodesk Revit, CATIA</dd></div><div><dt>Programming</dt><dd>Python, Java, C</dd></div><div><dt>Also working on</dt><dd>Electronics team, Purdue PURPL Turbofan project</dd></div></dl>
   </div>
@@ -234,6 +238,7 @@
     <dl>
       <div><dt>Purdue email</dt><dd><a href="mailto:tpowar@purdue.edu">tpowar@purdue.edu</a> <button class="copy" data-c="tpowar@purdue.edu" aria-label="Copy Purdue email">Copy</button></dd></div>
       <div><dt>Personal email</dt><dd><a href="mailto:tanvee.powar@gmail.com">tanvee.powar@gmail.com</a> <button class="copy" data-c="tanvee.powar@gmail.com" aria-label="Copy personal email">Copy</button></dd></div>
+      <div><dt>Resume</dt><dd><a href="Tanvee-Powar-Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tanveepowar/">linkedin.com/in/tanveepowar</a></dd></div>
     </dl>
   </div>

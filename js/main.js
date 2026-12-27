@@ -40,6 +40,8 @@ function onScroll() {
     const p = scrollY / (head.offsetHeight - innerHeight);
     M.chassis.apart(Math.max(0, Math.min(1, p * 1.25)));
   }
+  fly(max > 0 ? scrollY / max : 0);
+  shells();
   let at = -1;
   secs.forEach((s, i) => { if (s.offsetHeight && s.getBoundingClientRect().top < innerHeight * .4) at = i; });
   if (scrollY >= max - 4) at = links.length - 1;
@@ -61,13 +63,9 @@ function setMode(quick) {
   $('quick').hidden = !quick;
   $('full').hidden = head.hidden = quick;
 }
-$('mode').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  setMode(b === $('mode').children[1]);
-  scrollTo({ top: 0, behavior: 'instant' });
-  onScroll();
-};
+const showMode = quick => { setMode(quick); scrollTo({ top: 0, behavior: 'instant' }); onScroll(); };
+$('mode').onclick = e => { const b = e.target.closest('button'); if (b) showMode(b === $('mode').children[1]); };
+$('fast').onclick = () => showMode(true);
 // A menu link to a hidden section brings the full view back first
 document.querySelector('nav').addEventListener('click', e => {
   const a = e.target.closest('a');
@@ -112,13 +110,13 @@ function drawFrame(b, on) {
   const L = 150 + b, R = 370 - b, load = +$('load').value, wx = on.axle ? 96 : 60, len = 14 + load * .34;
   const side = (x, c) => `<path d="M${x} 92Q${c} 190 ${x} 288" fill="none" stroke="#1b2a47" stroke-width="24"/><path d="M${x} 92Q${c} 190 ${x} 288" fill="none" stroke="#86b4d0" stroke-width="20"/>`;
   const bar = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#1b2a47" stroke-width="2"/>`;
-  let s = bar(wx, 306, 520 - 2 * wx, 10, '#4a5872');
-  for (const x of [wx - 12, 520 - wx - 12]) s += `<rect x="${x}" y="262" width="24" height="98" rx="7" fill="#2b2d33"/>`;
+  let s = bar(wx, 306, 520 - 2 * wx, 10, '#a3b5cc');
+  for (const x of [wx - 12, 520 - wx - 12]) s += `<rect x="${x}" y="262" width="24" height="98" rx="7" fill="#a3b5cc"/>`;
   s += side(150, 150 + 2 * b) + side(370, 370 - 2 * b);
   s += bar(128, 74, 264, 22, '#c3ccd8') + bar(128, 284, 264, 22, '#c3ccd8');
   if (on.brace) for (const d of ['M176 112H206L330 250V270', 'M344 112H314L190 250V270']) s += `<path d="${d}" fill="none" stroke="#1b2a47" stroke-width="16" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#9a9da1" stroke-width="12" stroke-linejoin="round"/>`;
-  if (on.bars) s += bar(160, 98, 200, 16, '#2f58ad') + bar(160, 266, 200, 16, '#2f58ad');
-  if (load > 2) for (const x of [190, 260, 330]) s += `<path d="M${x} ${70 - len}V62" stroke="#1b2a47" stroke-width="3"/><path d="M${x - 7} 58h14l-7 13z" fill="#1b2a47"/>`;
+  if (on.bars) s += bar(160, 98, 200, 16, '#dcc48c') + bar(160, 266, 200, 16, '#dcc48c');
+  if (load > 2) for (const x of [190, 260, 330]) s += `<path d="M${x} ${70 - len}V62" stroke="#dcc48c" stroke-width="3"/><path d="M${x - 7} 58h14l-7 13z" fill="#dcc48c"/>`;
   $('frame').innerHTML = s;
 }
 function frame() {
@@ -144,12 +142,12 @@ frame();
 
 // ---------- Rover: test course ----------
 const ROUTE = 'M30 120H200C250 120 245 50 295 50S345 180 400 180 440 120 480 120H770C800 120 800 40 830 40S860 190 890 190 915 60 940 60 960 120 975 120';
-$('track').innerHTML = `<rect x="500" y="62" width="130" height="116" fill="#c9deeb" stroke="#1b2a47" stroke-width="2"/><path d="M532 62V178M598 62V178" stroke="#1b2a47" stroke-width="1.5"/>
-<path id="route" d="${ROUTE}" fill="none" stroke="none"/><path d="M30 120H200" stroke="#2b2d33" stroke-width="9" stroke-dasharray="26 16"/>
-<path d="M200 120C250 120 245 50 295 50S345 180 400 180 440 120 480 120H770" fill="none" stroke="#2b2d33" stroke-width="9"/>
-<path d="M770 120C800 120 800 40 830 40S860 190 890 190 915 60 940 60 960 120 975 120" fill="none" stroke="#9aa6b8" stroke-width="9"/>
-<path d="M686 84V156" stroke="#4a5872" stroke-width="8" stroke-linecap="round"/><rect id="cargo" x="-11" y="-11" width="22" height="22" fill="#2f58ad" stroke="#1b2a47" stroke-width="2"/>
-<g id="mini"><g fill="#2b2d33"><rect x="-20" y="-25" width="17" height="9"/><rect x="-20" y="16" width="17" height="9"/><rect x="8" y="-22" width="14" height="7"/><rect x="8" y="15" width="14" height="7"/></g><rect x="-24" y="-16" width="46" height="32" fill="#86b4d0" stroke="#1b2a47" stroke-width="2.5"/><rect x="-13" y="-9" width="20" height="18" fill="#2f7a5a" stroke="#1b2a47" stroke-width="1.5"/><rect x="22" y="-11" width="7" height="22" fill="#9a9da1" stroke="#1b2a47" stroke-width="1.5"/></g>`;
+$('track').innerHTML = `<rect x="500" y="62" width="130" height="116" fill="#27426f" stroke="#86b4d0" stroke-width="2"/><path d="M532 62V178M598 62V178" stroke="#86b4d0" stroke-width="1.5"/>
+<path id="route" d="${ROUTE}" fill="none" stroke="none"/><path d="M30 120H200" stroke="#dfe8f3" stroke-width="9" stroke-dasharray="26 16"/>
+<path d="M200 120C250 120 245 50 295 50S345 180 400 180 440 120 480 120H770" fill="none" stroke="#dfe8f3" stroke-width="9"/>
+<path d="M770 120C800 120 800 40 830 40S860 190 890 190 915 60 940 60 960 120 975 120" fill="none" stroke="#5d779f" stroke-width="9"/>
+<path d="M686 84V156" stroke="#a3b5cc" stroke-width="8" stroke-linecap="round"/><rect id="cargo" x="-11" y="-11" width="22" height="22" fill="#dcc48c" stroke="#1b2a47" stroke-width="2"/>
+<g id="mini"><g fill="#a3b5cc"><rect x="-20" y="-25" width="17" height="9"/><rect x="-20" y="16" width="17" height="9"/><rect x="8" y="-22" width="14" height="7"/><rect x="8" y="15" width="14" height="7"/></g><rect x="-24" y="-16" width="46" height="32" fill="#86b4d0" stroke="#1b2a47" stroke-width="2.5"/><rect x="-13" y="-9" width="20" height="18" fill="#2f7a5a" stroke="#1b2a47" stroke-width="1.5"/><rect x="22" y="-11" width="7" height="22" fill="#9a9da1" stroke="#1b2a47" stroke-width="1.5"/></g>`;
 const STAGES = ['Broken line', 'Turns', 'Slope', 'Cargo', 'Sharp curves'], AT = [200, 480, 640, 765, 9999];
 const PROOF = [
   { end: 512, text: 'November 1: completed the broken line and turns; stalled on the hill climb.', res: ['Completed', 'Completed', 'Stalled', 'Not completed', 'Still open'] },
@@ -207,9 +205,10 @@ SPOTS.forEach(([x, y, name, text], i) => {
 });
 
 // ---------- Headrest model ----------
+let pulled = false; // once someone uses the button, scrolling leaves the shells alone
 if (M.headrest) {
   const flip = b => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); return on; };
-  $('pull').onclick = () => { const on = flip($('pull')); $('pull').textContent = on ? 'Fit together' : 'Pull apart'; M.headrest.pull(on); };
+  $('pull').onclick = () => { pulled = true; const on = flip($('pull')); $('pull').textContent = on ? 'Fit together' : 'Pull apart'; M.headrest.pull(on); };
   $('dims').onclick = () => M.headrest.dims(flip($('dims')));
 }
 
@@ -239,7 +238,7 @@ const SIDES = [['N', 'north', 'North', 'Main entrance, with window seating on bo
 const vi = $('vz').querySelector('img');
 let turn = 0, side = 0;
 $('tabs').innerHTML = VIEWS.map(v => `<button>${v[0]}</button>`).join('');
-$('compass').innerHTML = `<circle r="96" fill="#edf3f7" stroke="#1b2a47" stroke-width="2"/><g id="needle"><path d="M0 -44L11 0H-11Z" fill="#2f58ad" stroke="#1b2a47" stroke-width="1.5"/><path d="M0 44L11 0H-11Z" fill="#fff" stroke="#1b2a47" stroke-width="1.5"/></g>` +
+$('compass').innerHTML = `<circle r="96" fill="#14274a" stroke="#5d779f" stroke-width="2"/><g id="needle"><path d="M0 -44L11 0H-11Z" fill="#dcc48c" stroke="none"/><path d="M0 44L11 0H-11Z" fill="#a3b5cc" stroke="none"/></g>` +
   SIDES.map((s, i) => `<g role="button" tabindex="0" aria-label="${s[2]} elevation" transform="translate(${[0, 70, 0, -70][i]} ${[-70, 0, 70, 0][i]})"><circle class="hit" r="24"/><text>${s[0]}</text></g>`).join('');
 const marks = [...$('compass').querySelectorAll('[role=button]')];
 function show(src, alt, title, pts, note) {
@@ -319,4 +318,92 @@ document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
   try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren(b.previousElementSibling); }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 });
+
+// ---------- Headrest shells separate as they cross the screen ----------
+function shells() {
+  if (!M.headrest || calm || pulled || head.hidden) return;
+  const r = $('cog3').getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  // Together on arrival, apart mid-screen, back together on the way out
+  const k = (r.top + r.height / 2) / innerHeight;
+  M.headrest.pull(Math.max(0, Math.min(1, 1.7 - Math.abs(k - .5) * 4.2)));
+}
+
+// ---------- Background: Hohmann transfer ----------
+// Low circular orbit, burn at periapsis, half an ellipse, burn at apoapsis, high circular orbit.
+// Position along the ellipse follows Kepler's equation, so the craft slows as it climbs.
+const FX = 1010, FY = 540, R1 = 215, R2 = 610, SMA = (R1 + R2) / 2, ECC = (R2 - R1) / (R2 + R1);
+const START = Math.PI * 1.15, BURN = Math.PI * 2.75;
+const xy = (r, t) => [FX + r * Math.cos(t), FY - r * Math.sin(t)];
+function craftAt(p) {
+  if (p < .3) return xy(R1, START + (BURN - START) * p / .3);
+  if (p < .75) {
+    const m = Math.PI * (p - .3) / .45;
+    let E = m;
+    for (let i = 0; i < 6; i++) E -= (E - ECC * Math.sin(E) - m) / (1 - ECC * Math.cos(E));
+    const v = 2 * Math.atan2(Math.sqrt(1 + ECC) * Math.sin(E / 2), Math.sqrt(1 - ECC) * Math.cos(E / 2));
+    return xy(SMA * (1 - ECC * Math.cos(E)), BURN + v);
+  }
+  return xy(R2, BURN + Math.PI + 1.9 * (p - .75) / .25);
+}
+const PATH = Array.from({ length: 501 }, (_, i) => craftAt(i / 500));
+const line = a => a.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+{
+  let ticks = '';
+  for (let i = 0; i < 72; i++) { const a = i * Math.PI / 36; ticks += `M${line([xy(R2, a), xy(R2 + (i % 6 ? 9 : 20), a)])}`; }
+  const burns = [xy(R1, BURN), xy(R2, BURN + Math.PI)].map(([x, y]) => `M${x - 13} ${y}h26M${x} ${y - 13}v26`).join('');
+  $('orbit').innerHTML = `<circle class="planet" cx="${FX}" cy="${FY}" r="96"/><g class="far"><circle cx="${FX}" cy="${FY}" r="${R1}"/><circle cx="${FX}" cy="${FY}" r="${R2}"/>
+<path stroke-dasharray="7 9" d="M${line(PATH.slice(150, 376))}"/><path d="${ticks}${burns}"/></g><path class="trail"/><circle class="craft" r="6"/>`;
+}
+const trail = $('orbit').querySelector('.trail'), craft = $('orbit').querySelector('.craft');
+let want = 0, now = 0, oraf = 0;
+function orbit() {
+  now += (want - now) * (calm ? 1 : .12);
+  if (Math.abs(want - now) < .0004) now = want;
+  const c = craftAt(now), n = Math.floor(now * 500);
+  trail.setAttribute('d', 'M' + line([...PATH.slice(Math.max(0, n - 110), n + 1), c]));
+  craft.setAttribute('cx', c[0]); craft.setAttribute('cy', c[1]);
+  oraf = now === want ? 0 : requestAnimationFrame(orbit);
+}
+function fly(p) { want = Math.max(0, Math.min(1, p)); if (!oraf) oraf = requestAnimationFrame(orbit); }
+
+// ---------- Scroll reveals ----------
+if (!calm && 'IntersectionObserver' in window) {
+  const all = q => [...document.querySelectorAll(q)];
+  const rise = all('#full h2, #full .lead, #full .facts, #full h3, #full .measure, #full .plain, #full .chips, #tiles a, #full .rows > div, #full details, #spotlist button, #stages, #proof, .buckle > div, #guess, .vinfo, .three p, #dots, .cogview, #contact h2, #contact .lead, #contact dl > div');
+  const wipe = all('#full .two > figure > .z, .pair .z, .prints .z, .draws .z, .spots, .viewer .z, .three .z, .sheet svg');
+  const groups = new Map();
+  for (const el of [...rise, ...wipe]) {
+    el.classList.add(wipe.includes(el) ? 'wipe' : 'rv');
+    // Neighbors follow one another by a beat
+    const key = el.closest('.pair, .prints, .three') || el.parentElement, n = groups.get(key) || 0;
+    if (el.matches('#tiles a, .rows > div, details, #spotlist button, .pair .z, .prints .z, .three .z, .draws .z, #contact dl > div')) { el.style.setProperty('--d', Math.min(n, 5) * .08 + 's'); groups.set(key, n + 1); }
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+    io.unobserve(e.target);
+    e.target.classList.add('in');
+    // Hand the element back to its own hover styles when it has arrived
+    setTimeout(() => e.target.classList.remove('rv', 'wipe', 'in'), 1700);
+  }), { rootMargin: '0px 0px -9% 0px' });
+  [...rise, ...wipe].forEach(el => io.observe(el));
+  document.documentElement.classList.add('js');
+
+  // Demos play once when they come into view
+  const once = (el, fn) => new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { threshold: .6 }).observe(el);
+  let touched = false;
+  $('load').addEventListener('pointerdown', () => { touched = true; });
+  $('load').value = 0; frame();
+  once($('frame'), () => {
+    const t0 = performance.now();
+    const ramp = t => {
+      if (touched) return;
+      const k = Math.max(0, Math.min(1, (t - t0 - 500) / 1500));
+      $('load').value = 70 * k * k * (3 - 2 * k); frame();
+      if (k < 1) requestAnimationFrame(ramp);
+    };
+    requestAnimationFrame(ramp);
+  });
+  once($('track'), () => { if (!$('proof').querySelector('[aria-pressed=true]')) $('proof').children[1].click(); });
+}
 onScroll();
