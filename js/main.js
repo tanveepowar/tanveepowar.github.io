@@ -191,10 +191,10 @@ $('ptext').textContent = 'Run either test to see how far the rover got.';
 
 // ---------- UAV hotspots ----------
 const SPOTS = [
-  [59, 27, 'Compartments', 'Separate bays for electronics'],
-  [48, 35.5, 'Standoffs', 'Internal standoffs for mounting boards'],
-  [78.5, 36.5, 'Vent slots', 'Slots cut through the body walls'],
-  [52, 56, 'Arm mount', 'Side mounting for the arms, which teammates designed']
+  [59, 34.5, 'Compartments', 'Separate bays for electronics'],
+  [52.4, 59.4, 'Standoffs', 'Internal standoffs for mounting boards'],
+  [28, 36.2, 'Vent slots', 'Slots cut through the body walls'],
+  [17.5, 62, 'Arm mounts', 'Side brackets for the arms, which teammates designed']
 ];
 SPOTS.forEach(([x, y, name, text], i) => {
   const d = document.createElement('button'), r = document.createElement('button');
