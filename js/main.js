@@ -52,8 +52,8 @@ addEventListener('resize', onScroll);
 
 // ---------- Full and 60-second views ----------
 const QUICK = [
-  ['MACRO rover', 'img/rover.jpg', 'Mechanical lead, 4-person team', ['Three structural fixes stopped the chassis buckling', '~95 logged runs; every task complete by the second proof']],
-  ['UAV chassis', 'img/uav-open.jpg', 'Chassis CAD, Momentum club', ['3D-printed body, lid and battery tray, modeled in Onshape', 'Version 2 printing, scaled down from the original']],
+  ['MACRO rover', 'img/rover.jpg', 'Mechanical lead, 4-person team', ['Three structural fixes stopped the chassis buckling', '150+ logged runs; every task complete by the second proof']],
+  ['UAV chassis', 'img/uav-open.jpg', 'Chassis CAD, Momentum club', ['3D-printed body, lid and battery tray, modeled in Onshape', '75% scale airframe printed and fit-checked; version 2 printing']],
   ['Cush-on-the-Go', 'img/cog.jpg', 'CAD and design lead', ['70.7% of 164 survey respondents reported the problem it solves', 'Two prototypes, $14.52 in materials per unit']],
   ['Foundry Books &amp; Brews', 'img/foundry.png', 'CAD lead, building and site model', ['Riverfront building and site modeled in Revit', 'Schematic design taken to a costed proposal']]
 ];
@@ -74,7 +74,7 @@ document.querySelector('nav').addEventListener('click', e => {
 
 // ---------- Projects by skill ----------
 const WORK = [
-  ['rover', 'MACRO rover', 'img/rover.jpg', 'Autonomous Mars cargo rover. Mechanical lead.', { Robotics: 'Mechanical lead on an autonomous line-following rover', Prototyping: '~95 logged runs, with three structural fixes to the frame', 'Decision matrices': 'Six weighted criteria chose the drivetrain' }],
+  ['rover', 'MACRO rover', 'img/rover.jpg', 'Autonomous Mars cargo rover. Mechanical lead.', { Robotics: 'Mechanical lead on an autonomous line-following rover', Prototyping: '150+ logged runs, with three structural fixes to the frame', 'Decision matrices': 'Six weighted criteria chose the drivetrain' }],
   ['uav', 'UAV chassis', 'img/uav-open.jpg', '3D-printed drone body. Chassis CAD.', { Onshape: 'Body, lid and battery tray modeled in Onshape', Robotics: 'Houses the drone’s flight electronics and battery', Prototyping: 'Second, smaller version for 3D printing' }],
   ['cush', 'Cush-on-the-Go', 'img/cog.jpg', 'Headrest attachment. CAD and design lead.', { Onshape: 'Dimensioned drawings of both shells', Prototyping: 'Two iterations fixed head posture and the foam bond', 'Decision matrices': 'Narrowed 30 candidate problems to one', 'Cost analysis': '$14.52 in materials per unit', 'Survey design': '164 responses, by QR flyer and in person' }],
   ['foundry', 'Foundry Books &amp; Brews', 'img/north.png', 'Riverfront building proposal. CAD lead.', { Revit: 'Full building and site model with a drawing set', 'Cost analysis': 'Costed proposal for the site', 'Survey design': 'Community survey with 32 responses' }]
@@ -151,7 +151,7 @@ $('track').innerHTML = `<rect x="500" y="62" width="130" height="116" fill="#274
 const STAGES = ['Broken line', 'Turns', 'Slope', 'Cargo', 'Sharp curves'], AT = [200, 480, 640, 765, 9999];
 const PROOF = [
   { end: 512, text: 'November 1: completed the broken line and turns; stalled on the hill climb.', res: ['Completed', 'Completed', 'Stalled', 'Not completed', 'Still open'] },
-  { end: 768, text: 'November 21: completed every task, with cargo pickup over the dowel, upright drop-off, and the slope with a running start. Sharp curves are still open: separate front axles made the wheels unstable, so we returned to a shared axle. A color sensor is next.', res: ['Completed', 'Completed', 'Completed', 'Completed', 'Still open'] }
+  { end: 768, text: 'November 21: completed every task, with cargo pickup over the dowel, upright drop-off, and the slope with a running start. Sharp curves were still open, so we went on to test separate front axles, then a wider shared axle and a color sensor.', res: ['Completed', 'Completed', 'Completed', 'Completed', 'Still open'] }
 ];
 const route = $('route'), total = route.getTotalLength();
 const lenAt = x => { let a = 0, b = total; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; route.getPointAtLength(m).x < x ? a = m : b = m; } return a; };
