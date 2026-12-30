@@ -256,3 +256,24 @@ dialog .top button:hover { text-decoration: underline; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Rover design process and trade-off charts */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 24px; list-style: none; padding: 0; margin-top: 28px; }
+.steps .z { aspect-ratio: 4/3; }
+.steps img { object-fit: cover; }
+.steps .d { display: block; margin-top: 12px; font-size: 16px; color: var(--gold); }
+.steps b { display: block; font-size: 22px; line-height: 1.2; color: var(--head); margin: 2px 0 6px; }
+.steps p { font-size: 18px; line-height: 1.4; }
+.radars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 28px 0 14px; }
+.radars svg { display: block; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 10px; }
+.radars .grid { fill: none; stroke: #5d779f; stroke-width: 1; }
+.radars .area { fill: var(--chassis); fill-opacity: .32; stroke: var(--chassis); stroke-width: 2; stroke-linejoin: round; }
+.radars .pt { fill: var(--sky); stroke: var(--panel); stroke-width: 2; }
+.radars text { font-size: 16px; fill: var(--ink); }
+.radars .v { font-weight: 700; fill: var(--head); }
+.radars h4 { margin: 14px 0 4px; font-size: 22px; color: var(--head); }
+.radars p { font-size: 18px; line-height: 1.4; }
+.demo { margin-top: 34px; }
+.prints.four { grid-template-columns: 1.776fr 1fr 1fr 1fr; }
+@media (max-width: 1000px) { .radars, .prints.four { grid-template-columns: 1fr 1fr; } .prints.four figure:first-child { grid-column: 1 / -1; } .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .radars, .steps { grid-template-columns: 1fr; } }
