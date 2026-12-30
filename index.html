@@ -70,7 +70,7 @@
       <div>
         <h2>MACRO rover</h2>
         <p class="lead">An autonomous Mars cargo rover prototype on a Raspberry Pi and LEGO platform. It follows a line, clears obstacles, climbs a slope and delivers cargo.</p>
-        <dl class="facts"><div><dt>My role</dt><dd>Mechanical lead</dd></div><div><dt>Team</dt><dd>4 engineers</dd></div><div><dt>Testing</dt><dd>~95 logged runs</dd></div><div><dt>Course</dt><dd>ENGR 16100 Honors, fall 2026</dd></div></dl>
+        <dl class="facts"><div><dt>My role</dt><dd>Mechanical lead</dd></div><div><dt>Team</dt><dd>4 engineers</dd></div><div><dt>Testing</dt><dd>150+ logged runs</dd></div><div><dt>Course</dt><dd>ENGR 16100 Honors, fall 2026</dd></div></dl>
       </div>
       <figure><button class="z"><img src="img/rover.jpg" width="506" height="388" alt="The MACRO rover with its cargo arm and ramp on a lab table"></button></figure>
     </div>
@@ -106,10 +106,35 @@
           <details open><summary>Drivetrain</summary><p>A weighted matrix over six criteria picked two motors driving two wheels. A tread design we couldn’t test was ruled out.</p></details>
           <details><summary>Line sensor</summary><p>On a slope, the ground pushes the rotating arm up, so the sensor stays close to the surface.</p></details>
           <details><summary>Weight</summary><p>Moved the battery forward after the front wheels lifted off the ground.</p></details>
-          <details><summary>Cargo</summary><p>Attached a cargo “dragger” to the rear of the chassis.</p></details>
+          <details><summary>Cargo</summary><p>Six versions, from a claw to a rear “dragger” to the final raised arm over a slim ramp.</p></details>
         </div>
         <figure class="narrow"><button class="z"><img src="img/sensor.jpg" width="361" height="485" alt="Adjustable line-sensor arm between the rover’s front wheels" loading="lazy"></button><figcaption>Adjustable line-sensor arm</figcaption></figure>
       </div>
+    </div>
+
+    <div class="block">
+      <h3>From first idea to final build</h3>
+      <p class="measure">Most of what we kept came from something that failed first.</p>
+      <ol class="steps">
+        <li><button class="z"><img src="img/step-tread.jpg" alt="Tank-style tread concept held above a desk" loading="lazy" style="object-position:50% 45%"></button><span class="d">October 23</span><b>Tread idea, ruled out</b><p>Built a tank-style tread, but couldn’t get it tested. The decision matrix picked two motors and two drive wheels.</p></li>
+        <li><button class="z"><img src="img/step-first-build.jpg" alt="Front of the first full rover build with an ultrasonic sensor" loading="lazy" style="object-position:50% 40%"></button><span class="d">October 30</span><b>First full build</b><p>It drove, but turned late or not at all. A few days earlier, the underside had come apart mid-test.</p></li>
+        <li><button class="z"><img src="img/step-buckled.jpg" alt="Rover on a desk with its lower frame folded between the front and back wheels" loading="lazy"></button><span class="d">Before November 1</span><b>The frame buckles</b><p>I load-tested it with a pumpkin and the lower frame folded. After bars and X-bracing, it held about 2 lb.</p></li>
+        <li><button class="z"><img src="img/rover.jpg" alt="Rover with a cargo arm and slim ramp" loading="lazy"></button><span class="d">December 4</span><b>Arm and slim ramp</b><p>A claw lacked grip and a dragger risked snagging. A raised arm over a slim ramp carried the cargo clear of the dowel.</p></li>
+        <li><button class="z"><img src="img/step-split-axles.jpg" alt="Rover front with the two front wheels on separate axles" loading="lazy" style="object-position:50% 70%"></button><span class="d">December 5</span><b>Two front axles, reversed</b><p>Separate axles were meant to tighten turns. The wheels got unstable, so I went back to one axle and we widened it.</p></li>
+        <li><button class="z"><img src="img/step-final.jpg" alt="Underside of the final rover: two line finders with a color sensor between them" loading="lazy"></button><span class="d">December 7</span><b>Final build</b><p>A color sensor fills the gap between the line finders. The battery sits up front so the wheels stay down on the hill.</p></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3>Every gain had a cost</h3>
+      <p class="measure">Improving one part of the rover usually made another harder. Each chart shows what one design choice did to the rest.</p>
+      <div class="radars">
+        <figure><svg viewBox="0 0 300 228" role="img" aria-label="Line sensing: Clear obstacles hurt, Tight lines helped, Carry cargo neutral"><g class="grid"><circle cx="150" cy="128" r="30"/><circle cx="150" cy="128" r="60"/><circle cx="150" cy="128" r="90"/><path d="M150 128L150.0 38.0"/><path d="M150 128L227.9 173.0"/><path d="M150 128L72.1 173.0"/></g><path class="area" d="M150.0 98.0L227.9 173.0L98.0 158.0Z"/><circle class="pt" cx="150.0" cy="98.0" r="5"/><circle class="pt" cx="227.9" cy="173.0" r="5"/><circle class="pt" cx="98.0" cy="158.0" r="5"/><text x="150" y="12" text-anchor="middle">Clear obstacles<tspan x="150" dy="17" class="v">Hurt</tspan></text><text x="298" y="206" text-anchor="end">Tight lines<tspan x="298" dy="17" class="v">Helped</tspan></text><text x="2" y="206" text-anchor="start">Carry cargo<tspan x="2" dy="17" class="v">Neutral</tspan></text></svg><h4>Line sensing</h4><p>Sensors near the ground read the line best, and catch on the dowel.</p></figure>
+        <figure><svg viewBox="0 0 300 228" role="img" aria-label="Battery position: Clear obstacles hurt, Tight lines hurt, Carry cargo helped"><g class="grid"><circle cx="150" cy="128" r="30"/><circle cx="150" cy="128" r="60"/><circle cx="150" cy="128" r="90"/><path d="M150 128L150.0 38.0"/><path d="M150 128L227.9 173.0"/><path d="M150 128L72.1 173.0"/></g><path class="area" d="M150.0 98.0L176.0 143.0L72.1 173.0Z"/><circle class="pt" cx="150.0" cy="98.0" r="5"/><circle class="pt" cx="176.0" cy="143.0" r="5"/><circle class="pt" cx="72.1" cy="173.0" r="5"/><text x="150" y="12" text-anchor="middle">Clear obstacles<tspan x="150" dy="17" class="v">Hurt</tspan></text><text x="298" y="206" text-anchor="end">Tight lines<tspan x="298" dy="17" class="v">Hurt</tspan></text><text x="2" y="206" text-anchor="start">Carry cargo<tspan x="2" dy="17" class="v">Helped</tspan></text></svg><h4>Battery position</h4><p>Weight up front balances the cargo, but presses on the line sensors.</p></figure>
+        <figure><svg viewBox="0 0 300 228" role="img" aria-label="Ground clearance: Line sensors hurt, Battery position hurt, Cargo holder neutral"><g class="grid"><circle cx="150" cy="128" r="30"/><circle cx="150" cy="128" r="60"/><circle cx="150" cy="128" r="90"/><path d="M150 128L150.0 38.0"/><path d="M150 128L227.9 173.0"/><path d="M150 128L72.1 173.0"/></g><path class="area" d="M150.0 98.0L176.0 143.0L98.0 158.0Z"/><circle class="pt" cx="150.0" cy="98.0" r="5"/><circle class="pt" cx="176.0" cy="143.0" r="5"/><circle class="pt" cx="98.0" cy="158.0" r="5"/><text x="150" y="12" text-anchor="middle">Line sensors<tspan x="150" dy="17" class="v">Hurt</tspan></text><text x="298" y="206" text-anchor="end">Battery position<tspan x="298" dy="17" class="v">Hurt</tspan></text><text x="2" y="206" text-anchor="start">Cargo holder<tspan x="2" dy="17" class="v">Neutral</tspan></text></svg><h4>Ground clearance</h4><p>Raising the body costs sensor accuracy and balance.</p></figure>
+        <figure><svg viewBox="0 0 300 228" role="img" aria-label="Cargo: Clear obstacles neutral, Tight lines hurt, Carry cargo helped"><g class="grid"><circle cx="150" cy="128" r="30"/><circle cx="150" cy="128" r="60"/><circle cx="150" cy="128" r="90"/><path d="M150 128L150.0 38.0"/><path d="M150 128L227.9 173.0"/><path d="M150 128L72.1 173.0"/></g><path class="area" d="M150.0 68.0L176.0 143.0L72.1 173.0Z"/><circle class="pt" cx="150.0" cy="68.0" r="5"/><circle class="pt" cx="176.0" cy="143.0" r="5"/><circle class="pt" cx="72.1" cy="173.0" r="5"/><text x="150" y="12" text-anchor="middle">Clear obstacles<tspan x="150" dy="17" class="v">Neutral</tspan></text><text x="298" y="206" text-anchor="end">Tight lines<tspan x="298" dy="17" class="v">Hurt</tspan></text><text x="2" y="206" text-anchor="start">Carry cargo<tspan x="2" dy="17" class="v">Helped</tspan></text></svg><h4>Cargo</h4><p>The arm and ramp carry every size, and make turning harder.</p></figure>
+      </div>
+      <p class="cap">Our team’s own judgment from the final presentation, not measured data. Inner ring: hurt. Middle: neutral. Outer: helped.</p>
     </div>
 
     <div class="block">
@@ -122,6 +147,10 @@
         <p id="ptext" class="lead" aria-live="polite"></p>
         <figure><button class="z"><img src="img/slope.jpg" width="706" height="434" alt="Two views of the rover approaching the slope on a test track" loading="lazy"></button><figcaption>Slope task, first proof of competency</figcaption></figure>
       </div>
+      <div class="two demo">
+        <figure><button class="z"><img src="img/step-demo.jpg" alt="The final demonstration course: a looping black line around a cargo box, with the rover at the top" loading="lazy"></button><figcaption>Final demonstration course, December 7</figcaption></figure>
+        <p class="lead">At the final demo, Perry cleared the dowel and finished the last line-following checkpoint. Tight curves stayed the weak point, so turning response is what we would redesign first.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -133,12 +162,17 @@
         <h2>UAV chassis</h2>
         <p class="lead">I own the chassis CAD for the Momentum club’s drone: a 3D-printed body that houses the flight electronics and battery.</p>
         <dl class="facts"><div><dt>My role</dt><dd>Chassis CAD</dd></div><div><dt>Tool</dt><dd>Onshape</dd></div><div><dt>Status</dt><dd>Version 2 printing</dd></div></dl>
-        <ul class="plain"><li>Three printed parts: body, lid and battery tray</li><li>Version 2 scaled down from the original</li><li>Proposed a deployable-wheel feature for humanitarian aid delivery</li></ul>
+        <ul class="plain"><li>Three printed parts: body, lid and battery tray</li><li>Version 2 scaled down from the original</li><li>75% scale airframe printed first to check fit: 7 parts, 129 g, 8.5 hours of printing</li><li>Proposed a deployable-wheel feature for humanitarian aid delivery</li></ul>
       </div>
       <div>
         <figure><div class="spots" id="spots"><button class="z"><img src="img/uav-open.jpg" width="1108" height="815" alt="Updated chassis body without its lid, showing the electronics compartments, standoffs, vent slots and arm mounts" loading="lazy"></button></div><figcaption>Updated chassis body with the lid off, rendered from its Onshape dimensions</figcaption></figure>
         <div id="spotlist"></div>
       </div>
+    </div>
+    <div class="block">
+      <h3>From CAD to printed parts</h3>
+      <p class="measure">The battery tray and arm mounts fit on the first assembly. Lid screw alignment gets checked at full scale.</p>
+      <div class="prints four"><figure><button class="z"><img src="img/print-airframe.jpg" alt="Printed black drone airframe with four arms on a wooden table" loading="lazy"></button><figcaption>75% scale airframe. My chassis body; the arms are a teammate’s design</figcaption></figure><figure><button class="z"><img src="img/print-body.jpg" alt="Printed chassis body with compartments and standoffs" loading="lazy"></button><figcaption>Body: compartments, standoffs and vents</figcaption></figure><figure><button class="z"><img src="img/print-lid.jpg" alt="Printed lid with two rails beside the battery tray" loading="lazy"></button><figcaption>Lid rails and battery tray</figcaption></figure><figure><button class="z"><img src="img/print-tray.jpg" alt="Battery tray slid into the lid rails" loading="lazy"></button><figcaption>Tray slid into place</figcaption></figure></div>
     </div>
 
   </div>
